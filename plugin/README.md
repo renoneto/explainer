@@ -2,7 +2,17 @@
 
 Explainer turns a document into a two- to three-minute narrated MP4 on an Apple Silicon Mac. Your own Claude Code session reads the document you name and writes a sourced script and scene specs. The bundled Python checks compare the script, picture and numbers. MLX Audio voices the script with Kokoro and times each word with Whisper. HyperFrames drives Chrome to render the scenes. FFmpeg joins the picture and audio, burns in subtitles and adds chapter markers, a quiet CC0 piano bed and optional CC0 sound effects.
 
-## Load and run
+## Install
+
+In Claude Code, run:
+
+```
+/plugin install explainer --marketplace renoneto/explainer
+```
+
+Then run `explain doctor` (see below) once to check the setup.
+
+## Load from a checkout
 
 From the repository root, load the plugin for one Claude Code session:
 
@@ -22,4 +32,4 @@ Those setup requests download dependencies, not your document or film. Only your
 
 The bundled engine comes from explainer-video 2.9.0 (commit `3773c72`). Sound credits are in [SOURCES.md](engine/templates/sound/SOURCES.md).
 
-TODO: Choose the plugin licence before listing.
+Licence: MIT (see `LICENSE`). HyperFrames is Apache-2.0; the sound files are CC0 (see `engine/templates/sound/SOURCES.md`).

@@ -3,5 +3,9 @@
   "displayName": "Explainer",
   "version": "0.1.0",
   "description": "Turn a document into a two- to three-minute narrated MP4 on your Apple Silicon Mac.",
-  "author": {"name": "Reno Labs"}
+  "author": {
+    "name": "Reno Labs"
+  },
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png"
 }
