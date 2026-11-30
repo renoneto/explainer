@@ -18,7 +18,7 @@ SAMPLE = """Audio:
           Transport: USB
           Input Source: Default
 
-        Reno's AirPods:
+        AirPods Pro:
 
           Default Output Device: Yes
           Output Channels: 2
