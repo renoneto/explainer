@@ -1,0 +1,15 @@
+{
+  "scene": "fix",
+  "headline": "Keep the whole list on clear",
+  "beats": [
+    {"line": 0, "template": "code",
+     "slots": {
+       "before": "if not query:\n    return items[:1]\nreturn search(items, query)",
+       "after": "if not query:\n    # Show the full list.\n    return items\nreturn search(items, query)",
+       "path": "picnic/filter.py",
+       "lang": "Python"
+     },
+     "reveal": [{"part": "changed", "at": {"line": 1, "word": "full list"}}]},
+    {"line": 1, "template": "none"}
+  ]
+}

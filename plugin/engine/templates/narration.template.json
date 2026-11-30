@@ -1,0 +1,24 @@
+{
+  "scenes": [
+    {"id": "open", "name": "Hook", "section": "Setup", "lines": [
+      {"say": "One person, one concrete consequence, then the question.", "show": "One person, one consequence, then the question."}]},
+    {"id": "answer", "name": "The short answer", "section": "Setup", "lines": [
+      {"say": "The headline in one sentence, and its status: experiment, proposal or live.", "show": "The headline, and its status."}]},
+    {"id": "world", "name": "The world", "section": "Setup", "lines": [
+      {"say": "What the system is and who touches it. Define only what later chapters need.", "show": "What the system is, and who touches it."}]},
+    {"id": "tested", "name": "What was tested", "section": "The test", "lines": [
+      {"say": "The candidates, the data, and how the sample was chosen.", "show": "The candidates, the data, the sample."}]},
+    {"id": "judged", "name": "How good is judged", "section": "Results", "lines": [
+      {"say": "The metric, through an everyday analogy. The perfect case first.", "show": "The metric, through an everyday analogy."}]},
+    {"id": "result", "name": "The result", "section": "Results", "lines": [
+      {"say": "One claim, its number spelled out, a plain translation, and the so-what.", "show": "One claim, its number, what it means."}]},
+    {"id": "limits", "name": "Limits and status", "section": "Wrap-up", "lines": [
+      {"say": "What is unproven, and how it could move the answer.", "show": "What is unproven, and how it could move the answer."}]},
+    {"id": "takeaways", "name": "Three takeaways", "section": "Wrap-up", "lines": [
+      {"say": "One. The first takeaway, fifteen words or fewer.", "show": "1. The first takeaway."},
+      {"say": "Two. The second takeaway.", "show": "2. The second takeaway."},
+      {"say": "Three. The third takeaway.", "show": "3. The third takeaway."}]},
+    {"id": "next", "name": "What happens next", "section": "Wrap-up", "lines": [
+      {"say": "Who does what next, and the decision being asked for.", "show": "Who does what next."}]}
+  ]
+}

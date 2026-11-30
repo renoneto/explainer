@@ -1,0 +1,48 @@
+{
+  "scene": "ask",
+  "headline": "Clearing search hid the bread",
+  "beats": [
+    {
+      "line": 0,
+      "template": "message",
+      "slots": {
+        "items": [
+          {
+            "who": "user",
+            "text": "Clear should show the whole list again.",
+            "at": "clear the search box"
+          },
+          {
+            "who": "agent",
+            "text": "I’ll fix the blank search and leave typed searches alone.",
+            "at": {
+              "word": "the request",
+              "line": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "line": 2,
+      "template": "none",
+      "emphasis": [
+        {
+          "do": "settle",
+          "target": "message.bubble.1",
+          "at": "leave typed searches alone",
+          "tone": "main"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "template": "recap",
+      "slots": {
+        "text": "Restore the list on clear.",
+        "icon": "search",
+        "tone": "main"
+      }
+    }
+  ]
+}

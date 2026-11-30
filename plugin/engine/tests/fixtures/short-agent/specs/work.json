@@ -1,0 +1,82 @@
+{
+  "scene": "work",
+  "headline": "The agent kept the fix narrow",
+  "beats": [
+    {
+      "line": 0,
+      "template": "timeline",
+      "slots": {
+        "items": [
+          {
+            "when": "Trace",
+            "title": "Follow the blank search",
+            "kind": "message",
+            "at": "traced the screen"
+          },
+          {
+            "when": "Decide",
+            "title": "Fix the blank branch",
+            "kind": "decision",
+            "at": {
+              "word": "small fix",
+              "line": 1
+            }
+          },
+          {
+            "when": "Check",
+            "title": "Add a regression test",
+            "kind": "test",
+            "at": {
+              "word": "regression test",
+              "line": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "line": 3,
+      "template": "tree",
+      "exit_prev": "blur",
+      "slots": {
+        "items": [
+          {
+            "path": "picnic/",
+            "depth": 0,
+            "state": "same",
+            "at": "the patch"
+          },
+          {
+            "path": "filter.py",
+            "depth": 1,
+            "state": "changed",
+            "note": "Blank search",
+            "at": "changes the filter"
+          },
+          {
+            "path": "tests/",
+            "depth": 0,
+            "state": "same",
+            "at": "and its test"
+          },
+          {
+            "path": "test_filter.py",
+            "depth": 1,
+            "state": "changed",
+            "note": "Regression test",
+            "at": {
+              "word": "and its test",
+              "offset": 0.55
+            }
+          },
+          {
+            "path": "README.md",
+            "depth": 0,
+            "state": "same",
+            "at": "readme is unchanged"
+          }
+        ]
+      }
+    }
+  ]
+}

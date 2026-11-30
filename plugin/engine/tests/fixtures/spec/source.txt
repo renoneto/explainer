@@ -1,0 +1,8 @@
+Made-up public teaching example: compound interest.
+$1,000 at 7% a year: $1,070 after 1 year ($70 interest).
+After 10 years: simple interest $1,700; compound about $1,967.
+After 30 years: simple $3,100; compound about $7,612 (about $7,600).
+A 1% yearly fee over 30 years takes about 1 in 4 dollars (about 25%) of the final balance.
+A low-cost index fund charges about 0.1% a year.
+Monthly deposits at 7% for 40 years: deposits are about 20% of the final balance; growth about 80%.
+Quote: "In investing, you get what you don't pay for." (John Bogle)

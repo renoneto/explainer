@@ -1,0 +1,21 @@
+<template>
+  <style>
+    @font-face{font-family:"Newsreader";src:url("assets/fonts/Newsreader.woff2") format("woff2");font-weight:200 800;font-display:block;}
+    @font-face{font-family:"Libre Franklin";src:url("assets/fonts/LibreFranklin.woff2") format("woff2");font-weight:100 900;font-display:block;}
+    @font-face{font-family:"JetBrains Mono";src:url("assets/fonts/JetBrainsMono.woff2") format("woff2");font-weight:100 800;font-display:block;}
+    #root{position:absolute;inset:0;font-family:"Libre Franklin",sans-serif;color:var(--ink);}
+    /* every class and id in this file starts with "{ID}-" so copies of a block in two scenes never collide */
+  </style>
+  <div id="root" data-composition-id="{ID}" data-width="1920" data-height="1080">
+    <h1 id="{ID}-head" class="ev-head">{HEADLINE}</h1>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      EV.head(tl, "#{ID}-head", {HEAD_AT});
+      /* beats go on spoken words: see SCENE-SPEC.md, "Placing beats" */
+      EV.hold(tl, '{ID}');
+      window.__timelines["{ID}"] = tl;
+    })();
+  </script>
+</template>

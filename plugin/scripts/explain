@@ -1,0 +1,134 @@
+#!/bin/zsh
+# Local setup checks and render entry point.
+set -eu
+ROOT="${0:A:h:h}"
+TOOLS="$ROOT/engine/tools"
+export HYPERFRAMES_NO_TELEMETRY=1 HYPERFRAMES_NO_UPDATE_CHECK=1 HYPERFRAMES_NO_AUTO_INSTALL=1
+export HF_HUB_DISABLE_TELEMETRY=1 HF_HUB_DISABLE_IMPLICIT_TOKEN=1
+unset EXPLAINER_HF_PACKAGE
+
+usage() {
+  print -u2 'Usage: explain doctor [--ming] | explain render <film-folder> [--ming] [--no-sound-effects]'
+  exit 2
+}
+ok() { print -r -- "  ok       $1"; }
+miss() { print -r -- "  MISSING  $1"; print -r -- "           $2"; bad=1; }
+
+mlx_python() {
+  local dir
+  dir=$(uv tool dir) || return 1
+  print -r -- "$dir/mlx-audio/bin/python"
+}
+
+diagnose() {
+  local bad=0 py="" mlx="" package="" browser="" ver="" ff="" candidate
+  local -a models
+  models=(kokoro whisper)
+  [ "$ming" = 0 ] || models=(ming whisper)
+  local uv_install='uv tool install --python 3.12 "mlx-audio==0.6.8" --with "misaki[en]==0.9.4" --with "spacy==3.8.14" --with "thinc==8.3.14" --with "blis==1.3.4" --with "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"'
+  local hf_install='HYPERFRAMES_NO_TELEMETRY=1 HYPERFRAMES_NO_UPDATE_CHECK=1 npx --yes hyperframes@0.9.16'
+  if [[ "$(uname -sm)" != "Darwin arm64" ]]; then
+    miss 'native macOS on Apple Silicon' 'Use an Apple Silicon Mac and a native arm64 terminal. There is no software install for this requirement.'
+    return 1
+  fi
+  ok "macOS on Apple Silicon"
+  if command -v python3 >/dev/null && python3 --version >/dev/null 2>&1; then
+    py=$(command -v python3); ok "$("$py" --version)"
+  else
+    miss 'Python 3' 'brew install python'
+  fi
+  if command -v node >/dev/null && command -v npm >/dev/null && command -v npx >/dev/null &&
+     [[ "$(node -p 'process.versions.node.split(".")[0]')" -ge 22 ]]; then
+    ok "Node $(node --version), npm and npx"
+    if [ -n "$py" ] && package=$("$py" "$TOOLS/runtime.py" hyperframes 2>/dev/null) &&
+       ver=$(node "$package/bin/hyperframes.mjs" --version 2>/dev/null) && [ "$ver" = 0.9.16 ]; then
+      ok "HyperFrames $ver"
+      export EXPLAINER_HF_PACKAGE="$package"
+    else
+      miss 'HyperFrames 0.9.16' "$hf_install --version"
+    fi
+  else
+    miss 'Node 22 or newer, npm and npx' 'brew install node'
+  fi
+  if [ -n "$py" ] && browser=$("$py" "$TOOLS/runtime.py" chrome 2>/dev/null); then
+    ok "Chrome ($browser)"
+    export HYPERFRAMES_BROWSER_PATH="$browser"
+  else
+    miss 'Chrome for HyperFrames' "$hf_install browser ensure"
+  fi
+  for candidate in "$(command -v ffmpeg || true)" /opt/homebrew/opt/ffmpeg-full/bin/ffmpeg /opt/homebrew/bin/ffmpeg; do
+    if [ -x "$candidate" ] && [ -x "${candidate:h}/ffprobe" ] &&
+       "$candidate" -hide_banner -filters 2>/dev/null | grep -q ' ass ' &&
+       "$candidate" -hide_banner -encoders 2>/dev/null | grep -q ' libx264 '; then
+      ff="$candidate"
+      break
+    fi
+  done
+  if [ -n "$ff" ]; then
+    ok "ffmpeg and ffprobe, with libass and libx264 ($ff)"
+  else
+    miss 'ffmpeg and ffprobe with libass and libx264' 'brew install ffmpeg-full'
+  fi
+  if command -v uv >/dev/null; then
+    ok "$(uv --version)"
+    mlx=$(mlx_python)
+    if [ -x "$mlx" ] && "$mlx" "$TOOLS/mlx_ready.py" >/dev/null 2>&1; then
+      ok 'mlx-audio 0.6.8, Kokoro English front end and Whisper'
+      MLX_PY="$mlx"
+    else
+      miss 'mlx-audio 0.6.8 with the English voice front end and word timing' "$uv_install"
+    fi
+  else
+    miss 'uv' 'brew install uv'
+    miss 'mlx-audio 0.6.8 with the English voice front end and word timing' "$uv_install"
+  fi
+  local model found
+  for model in "${models[@]}"; do
+    if [ -x "$mlx" ] && found=$("$mlx" "$TOOLS/models.py" check "$model" 2>/dev/null); then
+      ok "$found (cached)"
+    else
+      miss "$model model files (run after installing mlx-audio)" \
+        '"$(uv tool dir)/mlx-audio/bin/python" '"${(q)TOOLS}/models.py fetch $model"
+    fi
+  done
+  if [ "$bad" = 1 ]; then
+    print 'Not ready. Run the commands above, then run explain doctor again.'
+    return 1
+  fi
+  export PATH="${ff:h}:$PATH"
+  print 'Ready.'
+}
+
+[ "$#" -gt 0 ] || usage
+action="$1"; shift
+ming=0; effects=on
+case "$action" in
+  doctor) ;;
+  render) [ "$#" -gt 0 ] || usage; project="${1:A}"; shift ;;
+  *) usage ;;
+esac
+for opt in "$@"; do
+  case "$opt" in
+    --ming) ming=1 ;;
+    --no-sound-effects) [ "$action" = render ] || usage; effects=off ;;
+    *) usage ;;
+  esac
+done
+diagnose
+[ "$action" = render ] || exit 0
+
+# A ready render uses only already-installed packages, model weights and Chrome.
+export HF_HUB_OFFLINE=1 npm_config_offline=true
+unset SKIP_CHECKS
+python3 "$TOOLS/check_project.py" "$project"
+python3 "$TOOLS/check_script.py" "$project"
+python3 "$TOOLS/check_spec.py" "$project"
+narrator=bm_george; [ "$ming" = 0 ] || narrator=UK_Charlotte
+"$MLX_PY" "$TOOLS/voice.py" "$project" --voice "$narrator"
+"$MLX_PY" "$TOOLS/words.py" "$project"
+python3 "$TOOLS/align.py" "$project"
+python3 "$TOOLS/check_project.py" "$project" --duration
+python3 "$TOOLS/hf_build.py" "$project"
+python3 "$TOOLS/spec_build.py" "$project"
+python3 "$TOOLS/sfx.py" "$project"
+SFX="$effects" zsh "$TOOLS/make-video.sh" "$project" explainer

@@ -1,0 +1,14 @@
+{"scene":"plan","headline":"Set it up once, then wait","beats":[
+ {"line":0,"template":"cards","at":"three parts",
+  "slots":{"items":[{"icon":"repeat","title":"automatic deposit","text":"every month","at":"automatic monthly"},
+                    {"icon":"landmark","title":"low-cost index fund","at":"index fund"},
+                    {"icon":"calendar-check","title":"yearly check","at":"yearly check"}]}},
+ {"line":1,"template":"bars","exit_prev":"blur","at":"seven percent",
+  "slots":{"mode":"stacked","title":"at 7% a year over 40 years","items":[
+    {"label":"your deposits","value":20,"display":"20%","tone":"main","at":"your deposits"},
+    {"label":"growth","value":80,"display":"80%","tone":"accent","at":"growth is"}]}},
+ {"line":2,"template":"html","exit_prev":"blur","at":"future self",
+  "html":"<div id=\"plan-note\" class=\"plan-note\" style=\"position:absolute;left:420px;top:60px;width:800px;height:420px;box-sizing:border-box;border-radius:22px;background:var(--card);border:2px solid var(--rule);box-shadow:var(--lift);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-family:'Newsreader',serif;\"><div id=\"plan-note-to\" style=\"font-size:40px;font-weight:600;color:var(--ink2);\">a note from</div><div id=\"plan-note-who\" style=\"font-size:84px;font-weight:700;color:var(--accent);\">your future self</div><div id=\"plan-note-msg\" style=\"font-size:56px;font-weight:600;color:var(--ink);\">thank you</div></div>",
+  "reveal":[{"part":"note-msg","at":"thank you"}]},
+ {"line":3,"template":"recap","slots":{"icon":"sprout","text":"Automate it, keep costs low, and give it time.","highlight":"give it time","tone":"accent"}}
+]}

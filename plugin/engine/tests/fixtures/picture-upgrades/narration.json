@@ -1,0 +1,24 @@
+{
+  "mast": "Picnic List",
+  "source": "source.txt",
+  "scenes": [
+    {
+      "id": "symptom",
+      "name": "The symptom",
+      "section": "Search",
+      "lines": [
+        {"say": "Clearing the search leaves only the apple. The bread stays hidden.", "show": "Clearing the search leaves only the apple. The bread stays hidden."},
+        {"say": "A blank search should show the whole list.", "show": "A blank search should show the whole list."}
+      ]
+    },
+    {
+      "id": "fix",
+      "name": "The fix",
+      "section": "Search",
+      "lines": [
+        {"say": "The filter uses a shortcut when the query is blank.", "show": "The filter uses a shortcut when the query is blank."},
+        {"say": "Replace the shortcut with the full list. The typed search branch stays the same.", "show": "Replace the shortcut with the full list. The typed search branch stays the same."}
+      ]
+    }
+  ]
+}

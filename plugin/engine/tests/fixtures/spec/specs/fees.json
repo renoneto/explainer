@@ -1,0 +1,121 @@
+{
+ "scene": "fees",
+ "headline": "Fees compound against you",
+ "beats": [
+  {
+   "line": 0,
+   "template": "number",
+   "slots": {
+    "value": "1%",
+    "caption": "a yearly fee",
+    "icon": "receipt",
+    "tone": "wrong"
+   },
+   "at": "one percent yearly"
+  },
+  {
+   "line": 1,
+   "template": "icon_grid",
+   "exit_prev": "blur",
+   "at": "over thirty years",
+   "slots": {
+    "total": 20,
+    "lit": 5,
+    "icon": "circle-dollar-sign",
+    "label": "about 1 in 4 dollars, over 30 years",
+    "tone": "wrong"
+   },
+   "reveal": [
+    {
+     "part": "lit",
+     "at": "one in four"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "template": "balance",
+   "exit_prev": "blur",
+   "at": "picture a scale",
+   "slots": {
+    "left": {
+     "label": "the fee",
+     "items": [
+      "1% a year"
+     ],
+     "tone": "wrong"
+    },
+    "right": {
+     "label": "growth",
+     "items": [
+      "7% a year"
+     ],
+     "tone": "right"
+    },
+    "tip": "right"
+   },
+   "reveal": [
+    {
+     "part": "left",
+     "at": "one percent fee"
+    },
+    {
+     "part": "right",
+     "at": "against"
+    },
+    {
+     "part": "tip",
+     "at": "seven percent growth"
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "template": "scale",
+   "variant": "range",
+   "exit_prev": "blur",
+   "at": "low cost fund",
+   "slots": {
+    "ends": [
+     0,
+     1.2
+    ],
+    "marks": [
+     {
+      "value": 0.1,
+      "label": "low-cost fund 0.1%",
+      "tone": "right",
+      "at": "zero point one"
+     },
+     {
+      "value": 1,
+      "label": "the 1% fee",
+      "tone": "wrong"
+     }
+    ]
+   }
+  },
+  {
+   "line": 4,
+   "template": "quote",
+   "exit_prev": "blur",
+   "at": "john bogle",
+   "slots": {
+    "text": "In investing, you get what you don't pay for.",
+    "who": "John Bogle",
+    "highlight": "what you don't pay for",
+    "tone": "main"
+   }
+  },
+  {
+   "line": 5,
+   "template": "recap",
+   "slots": {
+    "icon": "receipt",
+    "text": "A small fee, compounded, becomes a big one.",
+    "highlight": "becomes a big one",
+    "tone": "wrong"
+   }
+  }
+ ]
+}

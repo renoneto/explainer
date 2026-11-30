@@ -1,0 +1,13 @@
+Public synthetic fixture. Picnic List is a fictional app.
+Clearing search hid the bread and left only the apple. A clear search should show the whole list.
+
+picnic/filter.py before:
+if not query:
+    return items[:1]
+return search(items, query)
+
+picnic/filter.py after:
+if not query:
+    # Show the full list.
+    return items
+return search(items, query)

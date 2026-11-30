@@ -1,0 +1,25 @@
+{"scene":"compound","headline":"Interest earns interest","beats":[
+ {"line":0,"template":"number","slots":{"value":"$1,000","caption":"at 7% a year","icon":"piggy-bank","tone":"main"},
+  "reveal":[{"part":"caption","at":"seven percent"}]},
+ {"line":1,"template":"number","variant":"delta","exit_prev":"corner",
+  "slots":{"value":"$1,070","caption":"after one year","delta":"+$70 interest","tone":"accent"},
+  "at":"after one year","reveal":[{"part":"delta","at":"the seventy"}]},
+ {"line":2,"template":"flow","variant":"cycle",
+  "slots":{"nodes":[{"title":"balance","icon":"wallet"},{"title":"interest","icon":"percent","tone":"accent"},{"title":"bigger balance","icon":"trending-up"}]},
+  "reveal":[{"part":"node.1","at":"interest on that"},{"part":"node.2","at":"that is compounding"}],
+  "emphasis":[{"do":"highlight","target":"node.1","at":"that interest"}]},
+ {"line":3,"template":"bars","exit_prev":"blur",
+  "slots":{"mode":"grouped","unit":"$","max":8000,"items":[
+    {"label":"simple","value":1700,"display":"$1,700","tone":"main","at":"simple interest"},
+    {"label":"compound","value":1967,"display":"$1,967","tone":"accent","at":"compounding gives"}]}},
+ {"line":4,"template":"none",
+  "emphasis":[{"do":"swap","target":"bars.0","text":"$3,100","at":"three thousand one hundred"},
+              {"do":"swap","target":"bars.1","text":"≈$7,600","at":"seven thousand six hundred"},
+              {"do":"badge","target":"bars.1","text":"30 years","tone":"ink","at":"thirty years"}]},
+ {"line":5,"template":"split","variant":"myth_fact","exit_prev":"blur",
+  "slots":{"left":{"icon":"quote","title":"\"the eighth wonder of the world\"","text":"attributed to Einstein"},
+           "right":{"icon":"search-x","title":"no record he said it","tone":"right"}},
+  "reveal":[{"part":"left","at":"people say"},{"part":"left.strike","at":"no record"},{"part":"right","at":"no record"}]},
+ {"line":6,"template":"recap","slots":{"icon":"clock","text":"Interest on interest turns time into money.","highlight":"turns time into money","tone":"accent"},
+  "reveal":[{"part":"highlight","at":"turns time"}]}
+]}

@@ -1,0 +1,99 @@
+{
+  "mast": "Picnic List",
+  "source": "source.txt",
+  "format": "short",
+  "scenes": [
+    {
+      "id": "ask",
+      "name": "The request",
+      "section": "Ask",
+      "lines": [
+        {
+          "say": "You clear the search box in Picnic List, but only the apple comes back. The bread stays hidden.",
+          "show": "You clear the search box in Picnic List, but only the apple comes back. The bread stays hidden."
+        },
+        {
+          "say": "The request to the coding agent was narrow. Bring the whole list back when the search box is empty.",
+          "show": "The request to the coding agent was narrow. Bring the whole list back when the search box is empty."
+        },
+        {
+          "say": "Leave typed searches alone. If you type bread, you should still see bread and nothing else.",
+          "show": "Leave typed searches alone. If you type bread, you should still see bread and nothing else."
+        },
+        {
+          "say": "The job was to restore the list on clear, without turning the fix into a redesign.",
+          "show": "The job was to restore the list on clear, without turning the fix into a redesign."
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "name": "The work",
+      "section": "Work",
+      "lines": [
+        {
+          "say": "The agent traced the screen to the filter. It checked what that function returned when the box was blank.",
+          "show": "The agent traced the screen to the filter. It checked what that function returned when the box was blank."
+        },
+        {
+          "say": "Then it chose a small fix in that branch instead of changing how the search box works.",
+          "show": "Then it chose a small fix in that branch instead of changing how the search box works."
+        },
+        {
+          "say": "It added a regression test. The test repeats the action that hid the bread, so the failure is easy to spot.",
+          "show": "It added a regression test. The test repeats the action that hid the bread, so the failure is easy to spot."
+        },
+        {
+          "say": "The patch changes the filter and its test. The readme is unchanged, and the rest of the project stays put.",
+          "show": "The patch changes the filter and its test. The readme is unchanged, and the rest of the project stays put."
+        }
+      ]
+    },
+    {
+      "id": "change",
+      "name": "The patch",
+      "section": "Work",
+      "lines": [
+        {
+          "say": "Here is the old blank search branch. It returned a slice, which kept the apple and dropped the bread.",
+          "show": "Here is the old blank search branch. It returned a slice, which kept the apple and dropped the bread."
+        },
+        {
+          "say": "The new branch returns the original list. Clearing the box now brings back both the apple and the bread.",
+          "show": "The new branch returns the original list. Clearing the box now brings back both the apple and the bread."
+        },
+        {
+          "say": "The return below it still handles a typed search. It compares the query to the name of each item.",
+          "show": "The return below it still handles a typed search. It compares the query to the name of each item."
+        },
+        {
+          "say": "Only the empty search result changed. That is the behavior you should expect to see in the patch.",
+          "show": "Only the empty search result changed. That is the behavior you should expect to see in the patch."
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "name": "The evidence and your check",
+      "section": "Verify",
+      "lines": [
+        {
+          "say": "The agent ran the filter checks. Three passed and zero failed. These are checks of the function, not the screen.",
+          "show": "The agent ran the filter checks. 3 passed and 0 failed. These are checks of the function, not the screen."
+        },
+        {
+          "say": "The new check clears the search and expects the full list back, with the bread still in its place.",
+          "show": "The new check clears the search and expects the full list back, with the bread still in its place."
+        },
+        {
+          "say": "The other checks cover a typed match and a search with no match. Those results stayed the same.",
+          "show": "The other checks cover a typed match and a search with no match. Those results stayed the same."
+        },
+        {
+          "say": "Before you approve the patch, try clearing the search in the app. Make sure the bread actually comes back.",
+          "show": "Before you approve the patch, try clearing the search in the app. Make sure the bread actually comes back."
+        }
+      ]
+    }
+  ]
+}

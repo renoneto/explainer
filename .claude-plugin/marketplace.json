@@ -1,0 +1,13 @@
+{
+  "name": "explainer-local",
+  "owner": {"name": "Reno Labs"},
+  "metadata": {"description": "Explainer for Claude Code on Apple Silicon Macs."},
+  "plugins": [
+    {
+      "name": "explainer",
+      "source": "./plugin",
+      "description": "Turn a document into a two- to three-minute narrated MP4 on your Apple Silicon Mac.",
+      "version": "0.1.0"
+    }
+  ]
+}

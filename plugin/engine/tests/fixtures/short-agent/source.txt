@@ -1,0 +1,34 @@
+Picnic List — invented toy project, public example
+
+Request and reply
+User: Clear should show the whole list again.
+Agent: I’ll fix the blank search and leave typed searches alone.
+
+The toy list contains apple and bread. Clearing the search box currently
+brings back apple but hides bread. Typing bread returns bread. The request
+does not change typed search or the user interface.
+
+Work log
+Trace: Follow the blank search. The agent traced the screen to the filter.
+Decide: Fix the blank branch. Change only the return for an empty query.
+Check: Add a regression test for clearing the search.
+
+Files
+picnic/
+  filter.py (changed: blank search)
+tests/
+  test_filter.py (changed: regression test)
+README.md (unchanged)
+
+Diff: picnic/filter.py
+ if not query:
+-    return items[:1]
++    return items
+ return [item for item in items if query in item]
+
+Filter checks: 3 total, 3 passed, 0 failed.
+PASS Clear returns the full list.
+PASS Typed search finds a match.
+PASS No match returns an empty list.
+These checks exercised the filter function only. Before approval, try
+clearing the search in the app and confirm the bread comes back.

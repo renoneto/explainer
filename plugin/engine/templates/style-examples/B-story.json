@@ -1,0 +1,8 @@
+{"scenes":[{"id":"story","name":"The model suggests, your code acts","section":"Story-led","lines":[
+{"say":"Let's go back to the deploy bot. Its pull request is merged, and the tests have passed.","show":"Back to the deploy bot. The pull request is merged, and the tests have passed."},
+{"say":"Now it has to decide what to do next. That decision is the only part the A.I. model makes.","show":"Now it has to decide what to do next. Only that decision is made by the AI model."},
+{"say":"The model doesn't deploy anything itself. It just writes a short note: deploy the front end.","show":"The model doesn't deploy anything itself. It just writes a short note: deploy the front end."},
+{"say":"That note is what people call a tool call. It is just text, in a fixed format.","show":"That note is what people call a tool call. It is just text, in a fixed format."},
+{"say":"Your own code picks up the note. It checks that the request makes sense, and then it runs the deploy.","show":"Your own code picks up the note, checks that it makes sense, and runs the deploy."},
+{"say":"When the deploy is done, your code decides what happens next: ask the model again, take another path, or stop.","show":"Then your code decides what's next: ask the model again, take another path, or stop."},
+{"say":"So the model suggests, and your code acts. That split keeps the bot under your control.","show":"The model suggests, and your code acts. That split keeps the bot under your control."}]}]}

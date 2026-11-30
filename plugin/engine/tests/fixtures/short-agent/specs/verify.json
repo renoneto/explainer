@@ -1,0 +1,51 @@
+{
+  "scene": "verify",
+  "headline": "The filter passes its checks",
+  "beats": [
+    {
+      "line": 0,
+      "template": "tests",
+      "slots": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "label": "Filter checks",
+        "rows": [
+          {
+            "name": "Clear returns the full list",
+            "state": "pass",
+            "at": {
+              "word": "new check",
+              "line": 1
+            }
+          },
+          {
+            "name": "Typed search finds a match",
+            "state": "pass",
+            "at": {
+              "word": "a typed match",
+              "line": 2
+            }
+          },
+          {
+            "name": "No match returns an empty list",
+            "state": "pass",
+            "at": {
+              "word": "no match",
+              "line": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "line": 3,
+      "template": "recap",
+      "slots": {
+        "text": "Try clearing the search in the app.",
+        "icon": "search",
+        "tone": "accent"
+      }
+    }
+  ]
+}

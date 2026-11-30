@@ -1,0 +1,251 @@
+<template>
+  <style>
+    @font-face{font-family:"Newsreader";src:url("assets/fonts/Newsreader.woff2") format("woff2");font-weight:200 800;font-display:block;}
+    @font-face{font-family:"Libre Franklin";src:url("assets/fonts/LibreFranklin.woff2") format("woff2");font-weight:100 900;font-display:block;}
+    @font-face{font-family:"JetBrains Mono";src:url("assets/fonts/JetBrainsMono.woff2") format("woff2");font-weight:100 800;font-display:block;}
+    #root{position:absolute;inset:0;font-family:"Libre Franklin",sans-serif;color:var(--ink);
+}
+    /* PATTERN SCENE (from the Robby review film, chapter "held", 2026-11-18): copy its structure, never its ids, words or numbers.
+       Every id and class starts with the scene id. Icons: Lucide (ISC), from templates/icons/lucide/. */
+
+    /* the previous chapter's last frame, so the cut carries over instead of starting on empty paper */
+    .held-wcard{position:absolute;top:250px;width:790px;height:420px;box-sizing:border-box;border:4px solid var(--main);border-radius:18px;background:var(--card);}
+    .held-wcard svg{position:absolute;left:48px;top:44px;width:120px;height:120px;}
+    .held-wh{position:absolute;left:200px;top:50px;right:40px;font-family:"Newsreader",serif;font-size:68px;font-weight:700;line-height:1.1;color:var(--main);}
+    .held-wd{position:absolute;left:48px;right:48px;top:210px;font-size:52px;font-weight:600;line-height:1.2;}
+    #held-wt2{position:absolute;top:720px;left:1195px;height:90px;width:380px;box-sizing:border-box;border-radius:12px;background:var(--main);color:var(--card);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700;}
+    /* the "tool" tag: it starts where the last chapter left it and travels up into the comment badge */
+    #held-tag{position:absolute;left:210px;top:252px;width:112px;height:52px;border-radius:26px;background:var(--main);color:var(--card);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;opacity:0;}
+    #held-wt1{position:absolute;left:345px;top:720px;width:380px;height:90px;box-sizing:border-box;border-radius:12px;background:var(--main);color:var(--card);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700;}
+    #held-num{position:absolute;left:140px;top:250px;width:56px;height:56px;box-sizing:border-box;border:3px solid var(--ink);border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-family:"Newsreader",serif;font-size:36px;font-weight:600;opacity:0;}
+
+    /* the three counted steps, top right */
+    #held-rail{position:absolute;right:140px;top:252px;display:flex;gap:14px;}
+    .held-chip{height:52px;padding:0 22px 0 8px;box-sizing:border-box;border-radius:26px;border:2px solid var(--rule);background:var(--card);display:flex;align-items:center;gap:12px;font-size:28px;font-weight:600;color:var(--ink2);opacity:0;white-space:nowrap;}
+    .held-chip i{font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--rule);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;}
+
+    /* the camera: everything in the diagram sits on one stage that can push in and pull back */
+    #held-cam{position:absolute;inset:0;}
+
+    #held-field{position:absolute;left:700px;top:350px;width:520px;height:400px;box-sizing:border-box;border-radius:20px;background:var(--card);border:2px solid var(--rule);box-shadow:var(--lift);opacity:0;}
+    #held-fhead{position:absolute;left:36px;top:26px;font-size:30px;font-weight:600;color:var(--ink2);}
+    .held-row{position:absolute;left:20px;right:20px;height:128px;border-radius:14px;display:flex;flex-direction:column;justify-content:center;padding-left:24px;}
+    .held-row b{font-family:"JetBrains Mono",monospace;font-size:64px;font-weight:700;line-height:1.05;}
+    .held-row span{font-size:30px;font-weight:500;color:var(--ink2);}
+    #held-r1{top:84px;} #held-r2{top:232px;}
+    .held-band{position:absolute;inset:0;border-radius:14px;background:color-mix(in srgb, var(--main) 13%, transparent);border-left:7px solid var(--main);opacity:0;}
+    #held-q{position:absolute;left:358px;top:174px;width:84px;height:84px;border-radius:50%;background:var(--ink);color:var(--card);display:flex;align-items:center;justify-content:center;font-family:"Newsreader",serif;font-size:62px;font-weight:700;opacity:0;}
+    #held-qlab{position:absolute;left:295px;top:262px;width:210px;text-align:center;font-size:28px;font-weight:700;color:var(--ink);opacity:0;}
+
+    .held-node{position:absolute;width:300px;height:220px;box-sizing:border-box;border-radius:20px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;}
+    .held-node svg{width:104px;height:104px;}
+    .held-node div{font-size:34px;font-weight:700;white-space:nowrap;}
+    #held-person{left:830px;top:330px;border:4px dashed var(--right);box-shadow:var(--flat);}
+    #held-person div{color:var(--right);}
+    #held-robot{left:830px;top:600px;border:4px solid var(--wrong);box-shadow:var(--flat);}
+    #held-robot div{color:var(--wrong);}
+    #held-score{position:absolute;left:1380px;top:420px;width:400px;height:300px;box-sizing:border-box;border-radius:22px;background:var(--card);border:4px solid var(--ink);box-shadow:var(--lift);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;}
+    #held-score svg{width:130px;height:130px;}
+    #held-score b{font-family:"Newsreader",serif;font-size:64px;font-weight:700;line-height:1;}
+    #held-ring{position:absolute;left:814px;top:314px;width:332px;height:252px;box-sizing:border-box;border-radius:28px;border:6px solid var(--right);background:color-mix(in srgb, var(--right) 10%, transparent);opacity:0;}
+
+    #held-svg{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible;}
+    .held-lab{position:absolute;font-size:30px;font-weight:700;white-space:nowrap;opacity:0;}
+    #held-l-aside{left:668px;top:392px;color:var(--right);}
+    #held-l-quiet{left:1160px;top:742px;color:var(--wrong);}
+    #held-l-asks{left:1190px;top:384px;color:var(--right);}
+    #held-fix{position:absolute;left:1460px;top:340px;height:60px;padding:0 28px;border-radius:30px;background:var(--right);color:var(--card);display:flex;align-items:center;font-size:36px;font-weight:700;opacity:0;}
+
+    /* products: why no number moves */
+    #held-prod{position:absolute;left:1030px;top:300px;width:750px;}
+    .held-p{position:absolute;left:0;width:750px;box-sizing:border-box;border-radius:18px;background:var(--card);border:2px solid var(--rule);box-shadow:var(--flat);display:flex;align-items:center;opacity:0;}
+    #held-p1{top:0;height:190px;padding:0 36px;gap:30px;box-shadow:var(--lift);}
+    #held-zero{font-family:"Newsreader",serif;font-size:150px;font-weight:700;line-height:1;margin-top:14px;width:110px;text-align:center;opacity:0;}
+    #held-p1 .held-pt b{display:block;font-size:44px;font-weight:800;}
+    #held-p1 .held-pt span{font-size:32px;font-weight:500;color:var(--ink2);}
+    #held-p2{top:212px;} #held-p3{top:316px;}
+    #held-p2,#held-p3{height:90px;padding:0 30px;justify-content:space-between;font-size:40px;font-weight:700;}
+    .held-ok{display:flex;align-items:center;gap:10px;font-size:32px;font-weight:700;color:var(--right);opacity:0;}
+    .held-ok svg{width:40px;height:40px;}
+    #held-nm{position:absolute;left:0;top:432px;width:750px;height:104px;border-radius:52px;background:var(--right);color:var(--card);display:flex;align-items:center;justify-content:center;font-family:"Newsreader",serif;font-size:60px;font-weight:700;opacity:0;}
+
+    /* recap */
+    #held-recap{position:absolute;left:410px;top:360px;width:1100px;height:330px;box-sizing:border-box;border-radius:26px;background:var(--card);border:2px solid var(--rule);box-shadow:var(--lift);display:flex;align-items:center;gap:48px;padding:0 70px;opacity:0;}
+    #held-recap svg{width:170px;height:170px;flex:none;}
+    #held-rt{font-family:"Newsreader",serif;font-size:72px;font-weight:600;line-height:1.15;}
+    #held-hl{background-image:linear-gradient(color-mix(in srgb, var(--right) 30%, transparent),color-mix(in srgb, var(--right) 30%, transparent));background-repeat:no-repeat;background-position:0 88%;background-size:0% 38%;}
+  </style>
+  <div id="root" data-composition-id="held" data-width="1920" data-height="1080">
+    <h1 id="held-head" class="ev-head">Set-aside values get scored anyway</h1>
+
+    <div id="held-w1" class="held-wcard" style="left:140px">
+      <svg viewBox="0 0 120 120" fill="none" stroke="var(--main)" stroke-width="10" stroke-linecap="round"><circle cx="60" cy="60" r="26"/><circle cx="60" cy="60" r="8"/><path d="M60 10 V26 M60 94 V110 M10 60 H26 M94 60 H110 M25 25 L36 36 M84 84 L95 95 M95 25 L84 36 M36 84 L25 95"/></svg>
+      <div class="held-wh">#355 the tool</div><div class="held-wd">runs current and new, scores both</div>
+    </div>
+    <div id="held-w2" class="held-wcard" style="left:990px">
+      <svg viewBox="0 0 120 120" fill="none" stroke="var(--main)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="16" width="26" height="26" rx="4"/><rect x="12" y="52" width="26" height="26" rx="4"/><rect x="12" y="88" width="26" height="26" rx="4"/><path d="M19 29 L25 35 L33 23 M19 65 L25 71 L33 59"/><path d="M54 29 H108 M54 65 H108 M54 101 H108"/></svg>
+      <div class="held-wh">#358 the skill</div><div class="held-wd">tells Claude how to use the tool</div>
+    </div>
+    <div id="held-wt2">skill</div>
+    <div id="held-num">1</div>
+    <div id="held-wt1">tool</div>
+    <div id="held-tag">tool</div>
+
+    <div id="held-rail">
+      <div id="held-c1" class="held-chip"><i>1</i>empty vs "None"</div>
+      <div id="held-c2" class="held-chip"><i>2</i>set aside</div>
+      <div id="held-c3" class="held-chip"><i>3</i>scored anyway</div>
+    </div>
+
+    <div id="held-cam">
+      <svg id="held-svg" viewBox="0 0 1920 1080"><defs>
+        <marker id="held-ah-s" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--right)"/></marker>
+        <marker id="held-ah-r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--wrong)"/></marker></defs>
+        <g fill="none" stroke-width="7" stroke-linecap="round">
+          <path id="held-a-aside" d="M662 500 C 730 500, 760 440, 818 440" stroke="var(--right)" stroke-dasharray="18 14" marker-end="url(#held-ah-s)" opacity="0"/>
+          <path id="held-a-ai" pathLength="100" d="M1132 710 C 1250 710, 1270 640, 1368 620" stroke="var(--wrong)" stroke-dasharray="100 120" stroke-dashoffset="110" marker-end="url(#held-ah-r)" opacity="0"/>
+          <path id="held-a-asks" pathLength="100" d="M1378 500 C 1290 470, 1230 440, 1144 440" stroke="var(--right)" stroke-dasharray="100 120" stroke-dashoffset="110" marker-end="url(#held-ah-s)" opacity="0"/>
+        </g></svg>
+
+      <div id="held-field">
+        <div id="held-fhead">one field, two runs</div>
+        <div id="held-r1" class="held-row"><div class="held-band" id="held-b1"></div><b style="position:relative">(empty)</b><span style="position:relative">one run</span></div>
+        <div id="held-r2" class="held-row"><div class="held-band" id="held-b2"></div><b style="position:relative">"None"</b><span style="position:relative">the other run</span></div>
+        <div id="held-q">?</div>
+        <div id="held-qlab">never decided</div>
+      </div>
+
+      <div id="held-ring"></div>
+      <div id="held-person" class="held-node">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <div>a person decides</div>
+      </div>
+      <div id="held-robot" class="held-node">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+        <div>AI reviewers</div>
+      </div>
+      <div id="held-score">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+        <b>score</b>
+      </div>
+      <div id="held-l-aside" class="held-lab">set aside</div>
+      <div id="held-l-quiet" class="held-lab">quietly uses</div>
+      <div id="held-l-asks" class="held-lab">asks</div>
+      <div id="held-fix">fix</div>
+    </div>
+
+    <div id="held-prod">
+      <div id="held-p1" class="held-p"><div id="held-zero">0</div><div class="held-pt"><b>LTD</b><span>values like this</span></div></div>
+      <div id="held-p2" class="held-p">Accident<div class="held-ok" id="held-ok2"><svg viewBox="0 0 24 24" fill="none" stroke="var(--right)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>already handled</div></div>
+      <div id="held-p3" class="held-p">Vol Life<div class="held-ok" id="held-ok3"><svg viewBox="0 0 24 24" fill="none" stroke="var(--right)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>already handled</div></div>
+      <div id="held-nm">no number moves</div>
+    </div>
+
+    <div id="held-recap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--right)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <div id="held-rt">Set aside means<br><span id="held-hl">a person decides</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var arrive = "expo.out", glide = "power2.inOut";
+
+      // 0. the cut carries over: the last chapter's cards blur away, its "tool" tag travels into this comment's badge
+      tl.set(["#held-w1", "#held-w2", "#held-wt2"], {opacity: 1}, AT('held', 0, -0.50));
+      tl.to(["#held-w2", "#held-wt2"], {opacity: 0, filter: "blur(10px)", scale: 0.96, duration: 0.32, ease: "power3.in"}, AT('held', 0, -0.46));
+      tl.to("#held-w1", {opacity: 0, filter: "blur(10px)", scale: 0.96, duration: 0.32, ease: "power3.in"}, AT('held', 0, -0.38));
+      tl.fromTo("#held-wt1", {x: 0, y: 0, scale: 1, opacity: 1}, {x: -269, y: -487, scale: 0.34, duration: 0.7, ease: glide}, AT('held', 0, -0.42));
+      tl.fromTo("#held-wt1", {filter: "blur(0px)"}, {filter: "blur(5px)", duration: 0.35, ease: "power2.in"}, AT('held', 0, -0.42));
+      tl.to("#held-wt1", {filter: "blur(0px)", duration: 0.3, ease: "power2.out"}, AT('held', 0, -0.07));
+      tl.fromTo("#held-tag", {opacity: 0}, {opacity: 1, duration: 0.18}, AT('held', 0, 0.12));
+      tl.to("#held-wt1", {opacity: 0, duration: 0.18}, AT('held', 0, 0.16));
+      EV.head(tl, "#held-head", 0.3);
+      tl.fromTo("#held-num", {opacity: 0, scale: 0.5}, {opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)"}, WORD('held', 'one', -0.15));
+
+      // line 0: the running example arrives centre stage, alone
+      tl.fromTo("#held-field", {opacity: 0, y: 40, scale: 0.94}, {opacity: 1, y: 0, scale: 1, duration: 0.9, ease: arrive}, WORD('held', 'values', -0.2));
+
+      // line 1: step 1. Push in on the two values and light each as it is named
+      tl.fromTo("#held-c1", {opacity: 0, y: -8}, {opacity: 1, y: 0, duration: 0.45, ease: arrive}, WORD('held', 'first', -0.1));
+      tl.to("#held-c1", {backgroundColor: "#23221f", color: "#fffdf8", borderColor: "#23221f", duration: 0.25}, WORD('held', 'first', 0.1));
+      tl.fromTo("#held-cam", {scale: 1}, {scale: 1.1, transformOrigin: "960px 640px", duration: 1.1, ease: glide}, WORD('held', 'first', 0));
+      tl.fromTo("#held-b1", {opacity: 0}, {opacity: 1, duration: 0.3}, WORD('held', 'empty', -0.25));
+      tl.to("#held-b1", {opacity: 0, duration: 0.25}, WORD('held', 'other', -0.1));
+      tl.fromTo("#held-b2", {opacity: 0}, {opacity: 1, duration: 0.3}, WORD('held', 'other', -0.1));
+
+      // line 2: step 2. Pull back, slide the example left, the open question, then the path to a person
+      tl.to("#held-c1", {backgroundColor: "#fffdf8", color: "#4c4a44", borderColor: "#2f7d78", duration: 0.25}, WORD('held', 'second', -0.1));
+      tl.fromTo("#held-c2", {opacity: 0, y: -8}, {opacity: 1, y: 0, duration: 0.45, ease: arrive}, WORD('held', 'second', -0.1));
+      tl.to("#held-c2", {backgroundColor: "#23221f", color: "#fffdf8", borderColor: "#23221f", duration: 0.25}, WORD('held', 'second', 0.1));
+      tl.to("#held-b2", {opacity: 0, duration: 0.3}, WORD('held', 'second', 0));
+      tl.to("#held-cam", {scale: 1, duration: 0.9, ease: glide}, WORD('held', 'second', 0));
+      tl.to("#held-field", {x: -560, duration: 0.9, ease: glide}, WORD('held', 'second', 0));
+      tl.fromTo("#held-q", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)"}, WORD('held', 'never', -0.1));
+      tl.fromTo("#held-qlab", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.4, ease: arrive}, WORD('held', 'decided', 0));
+      tl.fromTo("#held-a-aside", {opacity: 0}, {opacity: 1, duration: 0.4}, WORD('held', 'sets', -0.1));
+      tl.fromTo("#held-l-aside", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.4, ease: arrive}, WORD('held', 'aside', 0, 1));
+      tl.fromTo("#held-person", {opacity: 0, x: -30}, {opacity: 1, x: 0, duration: 0.8, ease: arrive}, WORD('held', 'person', -0.35, 1));
+
+      // line 3: step 3. The score arrives and, past the person, takes the AI reviewers' answer
+      tl.to("#held-c2", {backgroundColor: "#fffdf8", color: "#4c4a44", borderColor: "#2f7d78", duration: 0.25}, WORD('held', 'third', -0.1));
+      tl.fromTo("#held-c3", {opacity: 0, y: -8}, {opacity: 1, y: 0, duration: 0.45, ease: arrive}, WORD('held', 'third', -0.1));
+      tl.to("#held-c3", {backgroundColor: "#23221f", color: "#fffdf8", borderColor: "#23221f", duration: 0.25}, WORD('held', 'third', 0.1));
+      tl.to(["#held-field", "#held-a-aside", "#held-l-aside"], {opacity: 0.4, duration: 0.5}, WORD('held', 'third', 0));
+      tl.fromTo("#held-score", {opacity: 0, x: 40}, {opacity: 1, x: 0, duration: 0.8, ease: arrive}, WORD('held', 'scoring', -0.2));
+      tl.fromTo("#held-robot", {opacity: 0, x: -30}, {opacity: 1, x: 0, duration: 0.8, ease: arrive}, WORD('held', 'ai', -0.3));
+      tl.fromTo("#held-a-ai", {opacity: 0, strokeDashoffset: 110}, {opacity: 1, strokeDashoffset: 0, duration: 0.9, ease: "power2.out"}, WORD('held', 'answer', -0.4));
+      tl.fromTo("#held-l-quiet", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.4, ease: arrive}, WORD('held', 'answer', 0));
+      tl.to("#held-person", {opacity: 0.45, duration: 0.5}, WORD('held', 'answer', 0));
+
+      // line 4: the fix. The AI path fades, the score asks the person, who lifts forward
+      tl.to("#held-c3", {backgroundColor: "#fffdf8", color: "#4c4a44", borderColor: "#2f7d78", duration: 0.25}, WORD('held', 'fix', 0));
+      tl.fromTo("#held-fix", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)"}, WORD('held', 'fix', -0.05));
+      tl.to(["#held-a-ai", "#held-l-quiet", "#held-robot"], {opacity: 0.12, duration: 0.6}, WORD('held', 'fix', 0.1));
+      tl.to("#held-score", {borderColor: "#4f8a5b", duration: 0.4}, WORD('held', 'stops', -0.1));
+      tl.to(["#held-field", "#held-a-aside", "#held-l-aside", "#held-person"], {opacity: 1, duration: 0.5}, WORD('held', 'stops', 0));
+      tl.fromTo("#held-a-asks", {opacity: 0, strokeDashoffset: 110}, {opacity: 1, strokeDashoffset: 0, duration: 0.8, ease: "power2.out"}, WORD('held', 'asks', -0.3));
+      tl.fromTo("#held-l-asks", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.4, ease: arrive}, WORD('held', 'asks', 0));
+      tl.to("#held-person", {borderStyle: "solid", y: -8, boxShadow: "0 26px 50px -26px rgba(35,34,31,.42), 0 2px 6px rgba(35,34,31,.06)", duration: 0.5, ease: arrive}, WORD('held', 'person', -0.1, 2));
+      tl.to("#held-ring", {opacity: 1, y: -8, duration: 0.5, ease: arrive}, WORD('held', 'person', -0.1, 2));
+
+      // line 5: pull the whole diagram back to a corner; the three products step forward
+      tl.to("#held-cam", {scale: 0.5, x: 0, y: 0, transformOrigin: "140px 520px", opacity: 0.38, duration: 0.9, ease: glide}, WORD('held', 'long', -0.2));
+      tl.to(["#held-rail"], {opacity: 0.35, duration: 0.5}, WORD('held', 'long', -0.2));
+      tl.fromTo("#held-p1", {opacity: 0, x: 60}, {opacity: 1, x: 0, duration: 0.9, ease: arrive}, WORD('held', 'long', 0.75));
+      tl.fromTo("#held-zero", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.4)"}, WORD('held', 'zero', -0.2));
+      tl.fromTo("#held-p2", {opacity: 0, x: 60}, {opacity: 1, x: 0, duration: 0.8, ease: arrive}, WORD('held', 'accident', -0.15));
+      tl.fromTo("#held-p3", {opacity: 0, x: 60}, {opacity: 1, x: 0, duration: 0.8, ease: arrive}, WORD('held', 'voluntary', -0.15));
+      tl.fromTo(["#held-ok2", "#held-ok3"], {opacity: 0, x: -10}, {opacity: 1, x: 0, duration: 0.45, ease: arrive, stagger: 0.12}, WORD('held', 'already', -0.1));
+      tl.fromTo("#held-nm", {opacity: 0, y: 24, scale: 0.97}, {opacity: 1, y: 0, scale: 1, duration: 0.8, ease: arrive}, WORD('held', 'no number', -0.15));
+
+      // line 6: the one-line recap, alone on the stage
+      tl.to(["#held-prod", "#held-cam", "#held-rail"], {opacity: 0.12, filter: "blur(3px)", duration: 0.5, ease: "power2.out"}, WORD('held', 'set aside means', -0.25));
+      tl.fromTo("#held-recap", {opacity: 0, y: 30, scale: 0.96}, {opacity: 1, y: 0, scale: 1, duration: 0.8, ease: arrive}, WORD('held', 'set aside means', -0.15));
+      tl.fromTo("#held-hl", {backgroundSize: "0% 38%"}, {backgroundSize: "100% 38%", duration: 0.7, ease: "power2.inOut"}, WORD('held', 'person', -0.1, 3));
+
+      // sound: one cue per visible landing, on the same word as its beat (tools/sfx.py reads these; the page ignores them)
+      EV.sfx('whoosh', AT('held', 0, -0.46));
+      EV.sfx('pop', WORD('held', 'one', -0.12));
+      EV.sfx('pop', WORD('held', 'values', -0.15));
+      EV.sfx('tick', WORD('held', 'first', -0.08));
+      EV.sfx('tick', WORD('held', 'second', -0.08));
+      EV.sfx('pop', WORD('held', 'never', -0.06));
+      EV.sfx('pop', WORD('held', 'person', -0.3, 1));
+      EV.sfx('tick', WORD('held', 'third', -0.08));
+      EV.sfx('pop', WORD('held', 'scoring', -0.15));
+      EV.sfx('pop', WORD('held', 'ai', -0.25));
+      EV.sfx('pop', WORD('held', 'fix', 0));
+      EV.sfx('settle', WORD('held', 'person', -0.05, 2));
+      EV.sfx('whoosh', WORD('held', 'long', -0.15));
+      EV.sfx('pop', WORD('held', 'zero', -0.15));
+      EV.sfx('tick', WORD('held', 'accident', -0.1));
+      EV.sfx('tick', WORD('held', 'voluntary', -0.1));
+      EV.sfx('settle', WORD('held', 'no number', -0.1));
+      EV.sfx('whoosh', WORD('held', 'set aside means', -0.2));
+
+      EV.hold(tl, 'held');
+      window.__timelines["held"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,14 @@
+{
+  "scene": "symptom",
+  "headline": "Clearing search hides the bread",
+  "rail": ["What happened", "What should happen"],
+  "beats": [
+    {"line": 0, "template": "split", "variant": "before_after", "at": "only the apple", "rail": 0,
+     "slots": {
+       "left": {"title": "Whole list", "text": "Apple and bread", "tone": "main"},
+       "right": {"title": "After clearing", "text": "Only the apple", "tone": "wrong"}
+     }},
+    {"line": 1, "template": "none", "rail": 1,
+     "emphasis": [{"do": "mark", "style": "ring", "target": "split.left", "at": "whole list", "note": "Expected"}]}
+  ]
+}

@@ -1,0 +1,29 @@
+{"mast": "Compound interest", "source": "source.txt",
+ "scenes": [
+  {"id": "compound", "name": "Interest on interest", "section": "How it works", "lines": [
+   {"say": "Put one thousand dollars in an account that pays seven percent a year.", "show": "Put $1,000 in an account that pays 7% a year."},
+   {"say": "After one year you have one thousand and seventy dollars. The seventy is interest.", "show": "After one year you have $1,070. The $70 is interest."},
+   {"say": "In year two you earn interest on that interest too. That is compounding.", "show": "In year two you earn interest on that interest too. That is compounding."},
+   {"say": "After ten years, simple interest gives you one thousand seven hundred dollars. Compounding gives about one thousand nine hundred and sixty-seven.", "show": "After 10 years, simple interest gives you $1,700. Compounding gives about $1,967."},
+   {"say": "After thirty years the gap is wide: about seven thousand six hundred against three thousand one hundred.", "show": "After 30 years the gap is wide: about $7,600 against $3,100."},
+   {"say": "People say Einstein called it the eighth wonder of the world. There is no record he said it.", "show": "People say Einstein called it the eighth wonder of the world. There is no record he said it."},
+   {"say": "The recap: interest on interest turns time into money.", "show": "The recap: interest on interest turns time into money."}]},
+  {"id": "habits", "name": "Three habits", "section": "How it works", "lines": [
+   {"say": "Compounding needs three habits.", "show": "Compounding needs 3 habits."},
+   {"say": "First, start early. Ten extra years can roughly double the result.", "show": "First, start early. 10 extra years can roughly double the result."},
+   {"say": "Second, keep adding, even small amounts, every month.", "show": "Second, keep adding, even small amounts, every month."},
+   {"say": "Third, leave it alone. Every withdrawal resets the snowball.", "show": "Third, leave it alone. Every withdrawal resets the snowball."},
+   {"say": "The recap: start early, keep adding, and wait.", "show": "The recap: start early, keep adding, and wait."}]},
+  {"id": "fees", "name": "Fees compound too", "section": "Making it work", "lines": [
+   {"say": "Fees compound too, but against you. Take a one percent yearly fee.", "show": "Fees compound too, but against you. Take a 1% yearly fee."},
+   {"say": "Over thirty years, it takes about one in four dollars of the final balance.", "show": "Over 30 years, it takes about 1 in 4 dollars of the final balance."},
+   {"say": "Picture a scale: a one percent fee against seven percent growth.", "show": "Picture a scale: a 1% fee against 7% growth."},
+   {"say": "A low cost fund charges about zero point one percent, a tenth of that.", "show": "A low-cost fund charges about 0.1%, a tenth of that."},
+   {"say": "John Bogle put it simply: in investing, you get what you don't pay for.", "show": "John Bogle put it simply: in investing, you get what you don't pay for."},
+   {"say": "The recap: a small fee, compounded, becomes a big one.", "show": "The recap: a small fee, compounded, becomes a big one."}]},
+  {"id": "plan", "name": "A simple plan", "section": "Making it work", "lines": [
+   {"say": "A simple plan has three parts: an automatic monthly deposit, a low cost index fund, and a yearly check.", "show": "A simple plan has three parts: an automatic monthly deposit, a low-cost index fund, and a yearly check."},
+   {"say": "At seven percent over forty years, your deposits end up as about twenty percent of the balance. Growth is the other eighty.", "show": "At 7% over 40 years, your deposits end up as about 20% of the balance. Growth is the other 80."},
+   {"say": "Your future self will thank you.", "show": "Your future self will thank you."},
+   {"say": "The recap: automate it, keep costs low, and give it time.", "show": "The recap: automate it, keep costs low, and give it time."}]}
+ ]}

@@ -1,0 +1,12 @@
+{"scene":"habits","headline":"Three habits do the work","rail":["start early","keep adding","leave it alone"],"beats":[
+ {"line":0,"template":"number","slots":{"value":"3","caption":"habits","icon":"list-checks","tone":"main"},"at":"three habits"},
+ {"line":1,"template":"cards","rail":0,"at":"start early","exit_prev":"blur",
+  "slots":{"items":[{"icon":"calendar-clock","title":"Start early","text":"10 extra years can roughly double the result","tone":"main"}]},
+  "emphasis":[{"do":"badge","target":"cards.0","text":"≈ double","tone":"ink","at":"roughly double"}]},
+ {"line":2,"template":"list","rail":1,"at":"keep adding","exit_prev":"corner",
+  "slots":{"title":"keep adding","items":[{"text":"even small amounts","icon":"coins","at":"small amounts"},{"text":"every month","icon":"calendar","at":"every month"}]}},
+ {"line":3,"template":"split","variant":"versus","rail":2,"at":"leave it alone","exit_prev":"blur",
+  "slots":{"left":{"icon":"lock","title":"leave it alone","tone":"right"},"right":{"icon":"undo-2","title":"withdraw","text":"resets the snowball","tone":"wrong"}},
+  "reveal":[{"part":"right","at":"every withdrawal"}]},
+ {"line":4,"template":"recap","slots":{"icon":"hourglass","text":"Start early, keep adding, and wait.","highlight":"and wait","tone":"right"}}
+]}

@@ -1,0 +1,8 @@
+{"scenes":[{"id":"teach","name":"The model suggests, your code acts","section":"Teacher-led","lines":[
+{"say":"This minute is about one idea: the model never acts on its own.","show":"One idea: the model never acts on its own."},
+{"say":"Here is what happens when an agent wants to do something. There are three steps.","show":"What happens when an agent wants to do something: three steps."},
+{"say":"First, the model writes a note. For example: deploy the front end. That note is called a tool call.","show":"1. The model writes a note, for example \"deploy the front end\". That note is a tool call."},
+{"say":"Second, your own code reads the note, checks it, and runs it.","show":"2. Your own code reads the note, checks it, and runs it."},
+{"say":"Third, your code decides what comes next: call the model again, take another path, or stop.","show":"3. Your code decides what's next: call the model again, take another path, or stop."},
+{"say":"That is the whole idea. A tool call is just a note.","show":"That is the whole idea. A tool call is just a note."},
+{"say":"The one thing to remember: the model suggests, and your code acts.","show":"Remember: the model suggests, and your code acts."}]}]}

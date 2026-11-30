@@ -1,0 +1,62 @@
+{
+  "scene": "change",
+  "headline": "Return the list, not a slice",
+  "beats": [
+    {
+      "line": 0,
+      "template": "diff",
+      "slots": {
+        "path": "picnic/filter.py",
+        "lines": [
+          {
+            "kind": "ctx",
+            "text": "if not query:",
+            "at": "old blank search branch"
+          },
+          {
+            "kind": "del",
+            "text": "    return items[:1]",
+            "at": "returned a slice"
+          },
+          {
+            "kind": "add",
+            "text": "    return items",
+            "at": {
+              "word": "returns the original list",
+              "line": 1
+            }
+          },
+          {
+            "kind": "ctx",
+            "text": "return [item for item in items if query in item]",
+            "at": {
+              "word": "the return below it",
+              "line": 2
+            }
+          }
+        ],
+        "caption": "Typed search stays the same"
+      },
+      "reveal": [
+        {
+          "part": "caption",
+          "at": {
+            "word": "handles a typed search",
+            "line": 2
+          }
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "template": "none",
+      "emphasis": [
+        {
+          "do": "settle",
+          "target": "diff.line.2",
+          "at": "empty search result changed"
+        }
+      ]
+    }
+  ]
+}
