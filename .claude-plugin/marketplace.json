@@ -1,7 +1,11 @@
 {
   "name": "explainer",
-  "owner": {"name": "Reno Labs"},
-  "metadata": {"description": "Explainer for Claude Code on Apple Silicon Macs."},
+  "owner": {
+    "name": "Reno Labs"
+  },
+  "metadata": {
+    "description": "Explainer: turn a document into a short narrated film, free and local on your Apple Silicon Mac."
+  },
   "plugins": [
     {
       "name": "explainer",
