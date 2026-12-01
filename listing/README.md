@@ -21,6 +21,10 @@ In Claude Code, run `/explain ./report.md`. If another skill already uses that n
 
 When you run `/explain`, Claude Code reads the document you name and runs the engine's `explain` command from your engine folder. The engine voices, times and renders the film on your Mac. Only your own Claude Code session sends document content off the Mac. The skill and the engine do not upload your document, the scenes, the audio or the film.
 
+## Privacy
+
+Explainer collects no personal data, and Reno Labs receives nothing from it: no accounts, analytics or telemetry. The skill and the engine run on your Mac and do not upload your document, scenes, audio or film. To write the script, your own Claude Code session reads the document you name, the same way it reads anything else you ask it to, under your Claude account's terms. Films stay in the `.explainer/` folder on your Mac until you delete them.
+
 ## Licence
 
 MIT.
