@@ -1,0 +1,12 @@
+{
+  "name": "explainer",
+  "displayName": "Explainer",
+  "version": "0.2.0",
+  "description": "Turn a document into a two- to three-minute narrated film on your Apple Silicon Mac, using the free Explainer engine you install from its own repository.",
+  "author": {
+    "name": "Reno Labs"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/renoneto/explainer",
+  "icon": ".claude-plugin/icon.png"
+}
